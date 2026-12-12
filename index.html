@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Магазин электроники</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="https://static.vecteezy.com/system/resources/previews/038/107/414/non_2x/television-icon-logo-design-template-vector.jpg" alt="Логотип TechStore">
+        </div>
+
+        <nav>
+            <a href="#">Главная</a>
+            <a href="#" id="matchmaker-link">Подбор техники</a>
+            <a href="#" id="cart-link">Корзина (<span id="cart-count">0</span>)</a>
+        </nav>
+        <div class="header-controls">
+            <button id="theme-btn">Сменить тему</button>
+            <a href="#" class="login-btn">Вход</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Лучшая техника для работы и развлечений</h1>
+                <p>Компьютеры, ноутбуки, смартфоны, телевизоры и многое другое. Только качественные бренды и выгодные цены.</p>
+                <button class="buy-btn" id="scroll-to-catalog">Перейти в каталог</button>
+            </div>
+            <div class="hero-image">
+                <img src="https://i.pinimg.com/originals/ca/90/33/ca9033d9d39e1dd64ebc31b5e595b6dd.jpg" alt="Техника">
+            </div>
+        </section>
+
+        <section class="search-section" id="catalog">
+            <input type="text" id="user-input" placeholder="Введите название товара...">
+            <button id="input-btn">Найти</button>
+            <div class="filters">
+                <button class="filter-btn active" data-category="all">Все</button>
+                <button class="filter-btn" data-category="pc">Компьютеры</button>
+                <button class="filter-btn" data-category="laptop">Ноутбуки</button>
+                <button class="filter-btn" data-category="phone">Смартфоны</button>
+                <button class="filter-btn" data-category="tv">Телевизоры</button>
+            </div>
+        </section>
+
+        <section class="offers">
+            <div class="offers-header">
+                <h2>Каталог товаров</h2>
+                <div class="bonus-controls">
+                    <span id="card-counter">Найдено товаров: 0</span>
+                </div>
+            </div>
+            <div class="cards-container" id="cards-container">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-column">
+            <h4>Поддержка</h4>
+            <p>8 (900) 510-93-03</p>
+        </div>
+        <div class="footer-column">
+            <h4>О компании</h4>
+            <p>Контакты</p>
+            <p>Услуги</p>
+        </div>
+        <div class="footer-column">
+            <h4>Преимущества</h4>
+            <p>Бесплатная доставка</p>
+            <p>Гарантия качества</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Ваша корзина</h2>
+            <div id="cart-items"></div>
+            <h3>Итого: <span id="cart-total">0</span> ₽</h3>
+            <button class="buy-btn" style="width: 100%; margin-top: 15px;" onclick="alert('Заказ оформлен! Спасибо за покупку.')">Оформить заказ</button>
+        </div>
+    </div>
+
+    <div class="modal" id="matchmaker-modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-matchmaker">&times;</span>
+            <h2>Умный подбор техники</h2>
+            <p>Ответьте на пару вопросов, и мы подберем идеальный вариант!</p>
+            
+            <label for="budget-input">Ваш бюджет (в рублях):</label>
+            <input type="number" id="budget-input" placeholder="Например: 50000" style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 5px; border: 1px solid gray;">
+
+            <label for="purpose-select">Для чего нужна техника?</label>
+            <select id="purpose-select" style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 5px; border: 1px solid gray;">
+                <option value="work">Для работы/учебы</option>
+                <option value="gaming">Для игр</option>
+                <option value="entertainment">Для фильмов и сериалов</option>
+            </select>
+
+            <button id="find-match-btn" class="buy-btn" style="width: 100%;">Подобрать!</button>
+            <div id="match-result" style="margin-top: 20px; font-weight: bold; color: #4CAF50;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
